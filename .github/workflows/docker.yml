@@ -1,0 +1,53 @@
+# Builds the production image and checks it works before Coolify deploys it
+name: Docker image check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t landing .
+
+      - name: Start container (no webhook, leads in a volume)
+        run: |
+          docker run -d --name landing -p 8080:80 -v leads:/data landing
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+
+      - name: Page, assets and headers
+        run: |
+          set -e
+          curl -fsS -o /dev/null -w "page %{http_code}\n" http://127.0.0.1:8080/
+          curl -fsS -o /dev/null -w "font %{http_code} %{content_type}\n" http://127.0.0.1:8080/assets/fonts/inter-latin.woff2
+          curl -fsS -o /dev/null -w "image %{http_code}\n" http://127.0.0.1:8080/assets/img/hero-paris.webp
+          echo "--- compression"
+          curl -sS -D - -o /dev/null -H "Accept-Encoding: br, gzip" http://127.0.0.1:8080/ | grep -i "content-encoding"
+          echo "--- cache + security headers"
+          curl -sSI http://127.0.0.1:8080/ | grep -i "cache-control: no-cache"
+          curl -sSI http://127.0.0.1:8080/assets/fonts/inter-latin.woff2 | grep -i "immutable"
+          curl -sSI http://127.0.0.1:8080/ | grep -i "x-content-type-options: nosniff"
+          echo "--- private paths are not served"
+          for p in /leads/leads.csv /config.php /.git/config /Dockerfile; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8080$p"); echo "$p -> $code"
+            [ "$code" = "403" ] || [ "$code" = "404" ]
+          done
+
+      - name: Lead endpoint
+        run: |
+          set -e
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/lead.php)" = "405" ]
+          curl -fsS -H "Content-Type: application/json" \
+            -d '{"etape":"1-coordonnees","prenom":"CI","nom":"Test","telephone":"0612345678","email":"ci@example.com","lead_id":"ci-test-0001","form":"hero"}' \
+            http://127.0.0.1:8080/lead.php | grep '"ok":true'
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"prenom":"X","telephone":"123"}' http://127.0.0.1:8080/lead.php)" = "422" ]
+          docker exec landing cat /data/leads/leads.csv | grep "ci-test-0001"
+
+      - name: Logs
+        if: always()
+        run: docker logs landing | tail -50
