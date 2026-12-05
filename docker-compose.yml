@@ -1,0 +1,16 @@
+# Use with Coolify's "Docker Compose" build pack, or locally: docker compose up --build
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      # n8n webhook that receives every lead (set it in Coolify > Environment Variables)
+      - GO_WEBHOOK_URL=${GO_WEBHOOK_URL:-}
+    volumes:
+      # leads.csv lives here and survives redeploys
+      - leads-data:/data
+    expose:
+      - "80"
+
+volumes:
+  leads-data:

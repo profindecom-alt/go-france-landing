@@ -1,0 +1,6 @@
+# Only what the image needs (everything else stays out of the build)
+*
+!index.html
+!lead.php
+!assets/
+!docker/

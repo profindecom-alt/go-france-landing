@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>VSL motion – GO International</title>
+<!-- Motion-graphic VSL, 1920x1080. Open in a browser and click to preview with the voice-over.
+     Rendered frame by frame by render.mjs (window.render(t) draws the exact frame at time t). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--navy:#1c1f5c;--navy9:#10123a;--navy7:#2a2e7a;--red:#e63946;--cream:#f6f3ec;--pink:#ffd5d8;--ok:#1f9d63;--muted:#5b5f7a;--line:#e4e2ea;
+  --D:"Bricolage Grotesque",system-ui,sans-serif;--B:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body.preview{display:grid;place-items:center;min-height:100vh}
+body.preview #stage{transform-origin:center;cursor:pointer}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--navy9);font-family:var(--B);color:#fff}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute;left:0;top:0}
+.c{left:0;top:0}
+.bg{position:absolute;inset:-4%;}
+.bg img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,58,.78),rgba(16,18,58,.9) 60%,rgba(16,18,58,.97))}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(28,31,92,.09) 2px,transparent 2.5px);background-size:34px 34px}
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w{display:inline-block}
+.pink{color:var(--pink)}
+.red{color:var(--red)}
+.kick{font:800 30px/1 var(--B);letter-spacing:.18em;text-transform:uppercase}
+.tri{height:12px;width:220px;border-radius:99px;background:linear-gradient(90deg,#0055a4 0 33%,#fff 33% 66%,#ef4135 66%);transform-origin:left center}
+
+/* S1 */
+#s1-title{width:1700px;text-align:center}
+#s1-title .kick{color:var(--pink);margin-bottom:22px;font-size:40px}
+#s1-title h1{font:800 170px/1 var(--D);letter-spacing:-.035em}
+#s1-title .tri{margin:34px auto 0}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:20px 34px;border-radius:999px;font:700 42px/1 var(--B);white-space:nowrap}
+.chip .ico{width:44px;height:44px}
+.chip.glass{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);color:#fff}
+.chip.ok{background:#fff;color:var(--navy)}
+.chip.ok .ico{color:var(--ok);stroke-width:3}
+.person{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+
+/* S2 */
+#s2 h2,#s4 h2{font:800 92px/1 var(--D);color:var(--navy);letter-spacing:-.03em;text-align:center;white-space:nowrap}
+#s2 .kick,#s4 .kick{color:var(--red);text-align:center;white-space:nowrap}
+.card{width:300px;height:300px;border-radius:34px;background:#fff;box-shadow:0 2px 4px rgba(16,18,58,.06),0 30px 60px -28px rgba(16,18,58,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;border:4px solid transparent}
+.card .ic{width:124px;height:124px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.card .ic .ico{width:62px;height:62px}
+.card b{font:800 38px/1.1 var(--D);color:var(--navy);text-align:center}
+.card.bad{border-color:var(--red)}
+.card.bad .ic{background:var(--red)}
+.xbadge{width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(230,57,70,.7)}
+.xbadge .ico{width:52px;height:52px;stroke-width:3.4}
+#s2-err{font:800 76px/1 var(--D);color:var(--navy);white-space:nowrap;text-align:center}
+
+/* S3 */
+.logo{display:flex;align-items:center;gap:34px;white-space:nowrap}
+.logo svg{width:190px;height:172px;color:#fff}
+.logo b{display:block;font:800 120px/1 var(--D);letter-spacing:.01em}
+.logo small{display:block;font:700 30px/1 var(--B);letter-spacing:.24em;color:#c9cbe8;margin-top:14px;text-transform:uppercase}
+#s3-tag{display:flex;align-items:center;gap:22px;font:600 50px/1 var(--B);white-space:nowrap;color:#e7e8fb}
+#s3-tag img{height:74px}
+#s3-fr{display:inline-flex;align-items:center;gap:22px;transform-origin:left center}
+#s3-more{display:inline-flex;align-items:center;gap:16px;padding:14px 30px 14px 20px;border-radius:999px;background:rgba(255,255,255,.12);border:2px solid rgba(255,213,216,.55);color:var(--pink);font:700 46px/1 var(--B);white-space:nowrap;overflow:hidden;box-sizing:border-box}
+#s3-more .ico{width:52px;height:52px;flex:none}
+.stat{width:500px;height:300px;border-radius:34px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.stat b{font:800 136px/1 var(--D);letter-spacing:-.03em}
+.stat b sup{font-size:.5em;vertical-align:.7em;color:var(--pink)}
+.stat span{font:600 34px/1.2 var(--B);color:#cfd1ee;text-align:center}
+.stars{display:flex;gap:8px}
+.star{width:46px;height:46px;position:relative}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star .fill{clip-path:inset(0 100% 0 0)}
+
+/* S4 */
+.node{width:170px;height:170px;border-radius:50%;background:#fff;border:6px solid var(--line);color:var(--navy);display:grid;place-items:center;box-shadow:0 24px 40px -24px rgba(16,18,58,.45)}
+.node .ico{width:76px;height:76px}
+.node.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.node .n{position:absolute;top:-10px;right:-10px;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font:800 30px/56px var(--D);text-align:center}
+.nlabel{font:800 46px/1.05 var(--D);color:var(--navy);text-align:center;white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--navy);color:#fff;font:700 30px/1 var(--B);white-space:nowrap}
+.mini .ico{width:30px;height:30px;stroke-width:2.6;color:#7ee2a8}
+.tag{padding:12px 26px;border-radius:999px;background:var(--red);color:#fff;font:800 32px/1 var(--B);text-transform:uppercase;letter-spacing:.1em}
+.solo{display:flex;align-items:center;gap:30px;padding:26px 46px 26px 26px;border-radius:999px;background:#fff;box-shadow:0 30px 60px -28px rgba(16,18,58,.45);white-space:nowrap}
+.solo .av{width:150px;height:150px;border-radius:50%;background:var(--cream);overflow:hidden;display:grid;place-items:end center}
+.solo .av img{width:150px}
+.solo b{display:block;font:800 60px/1 var(--D);color:var(--navy)}
+.solo span{display:block;font:600 36px/1.2 var(--B);color:var(--muted);margin-top:10px}
+
+/* S5 */
+#s5{background:radial-gradient(900px 700px at 78% 50%,rgba(230,57,70,.35),transparent 70%),linear-gradient(135deg,var(--navy9),var(--navy) 60%,var(--navy7))}
+#s5-h{font:800 150px/.95 var(--D);letter-spacing:-.035em;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:20px 32px;border-radius:999px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);font:700 44px/1 var(--B);white-space:nowrap}
+.pill .ico{width:46px;height:46px;color:#7ee2a8;stroke-width:2.6}
+.phone{width:410px;height:820px;border-radius:64px;background:#0b0c26;padding:16px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.12)}
+.screen{position:relative;width:100%;height:100%;border-radius:50px;background:#fff;overflow:hidden;color:var(--navy);padding:76px 30px 30px}
+.notch{position:absolute;left:50%;top:14px;width:120px;height:34px;border-radius:20px;background:#0b0c26;transform:translateX(-50%)}
+.screen h4{font:800 29px/1.1 var(--D);white-space:nowrap}
+.screen .sub{font:500 19px/1.3 var(--B);color:var(--muted);margin-top:6px}
+.fs-top{display:flex;justify-content:space-between;margin-top:22px;font:800 16px/1 var(--B);letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+.fs-top span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:600}
+.bar{height:8px;border-radius:9px;background:#ececf3;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:33%;background:var(--red);border-radius:9px}
+.pane{position:absolute;left:30px;right:30px;top:248px}
+.pane .q{font:800 24px/1.2 var(--D);margin-bottom:14px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font:700 16px/1 var(--B);margin-bottom:8px}
+.fld div{height:56px;border-radius:14px;background:#f5f5fa;border:2px solid #e6e6ef;font:600 22px/52px var(--B);padding:0 16px;color:var(--navy);white-space:nowrap;overflow:hidden}
+.fld div.f{border-color:var(--navy)}
+.caret{display:inline-block;width:2px;height:26px;background:var(--navy);vertical-align:-5px;margin-left:2px}
+.pbtn{height:66px;border-radius:999px;background:var(--red);color:#fff;font:800 24px/66px var(--B);text-align:center;margin-top:6px}
+.opt{height:58px;border-radius:16px;border:2px solid #e6e6ef;font:700 21px/54px var(--B);padding:0 18px;margin-bottom:10px}
+.opt.sel{border-color:var(--red);background:#fff1f2}
+.done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:#fff}
+.done .tk{width:120px;height:120px;border-radius:50%;background:#e8f7ef;color:var(--ok);display:grid;place-items:center;margin-bottom:26px}
+.done .tk .ico{width:64px;height:64px;stroke-width:3}
+.done b{font:800 34px/1.1 var(--D);white-space:nowrap}
+.done span{font:500 22px/1.35 var(--B);color:var(--muted);margin-top:12px}
+.notif{width:470px;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:28px;background:rgba(255,255,255,.97);color:var(--navy);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.notif .av{width:78px;height:78px;border-radius:50%;background:var(--cream);overflow:hidden;flex:none;display:grid;place-items:end center}
+.notif .av img{width:80px}
+.notif b{display:block;font:800 26px/1.1 var(--D)}
+.notif span{display:block;font:600 21px/1.25 var(--B);color:var(--muted);margin-top:4px}
+.notif .call{margin-left:auto;width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.notif .call .ico{width:30px;height:30px}
+.timer{width:190px;height:190px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer b{font:800 64px/1 var(--D)}
+.timer small{display:block;font:700 22px/1 var(--B);color:var(--muted);text-align:center;margin-top:4px}
+.tap{width:90px;height:90px;border-radius:50%;border:6px solid rgba(230,57,70,.9)}
+
+/* S6 */
+#s6-slogan{font:800 124px/1 var(--D);letter-spacing:-.035em;white-space:nowrap;text-align:center}
+.cta{display:inline-flex;align-items:center;gap:16px;padding:30px 54px;border-radius:999px;background:var(--red);color:#fff;font:800 46px/1 var(--B);white-space:nowrap;box-shadow:0 24px 50px -16px rgba(230,57,70,.75)}
+.cta .ico{width:46px;height:46px;stroke-width:2.8}
+
+/* Captions */
+#cap{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);max-width:1500px;padding:16px 34px;border-radius:22px;background:rgba(16,18,58,.82);font:700 44px/1.3 var(--B);text-align:center;color:rgba(255,255,255,.45);white-space:normal}
+#cap .on{color:#fff}
+#cap .now{color:var(--pink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo-mark" viewBox="0 0 64 58"><path d="M32 2 54 10 32 18 10 10z" fill="currentColor"/><path d="M20 13.5v6.5c0 2.6 5.4 4.8 12 4.8s12-2.2 12-4.8v-6.5L32 18z" fill="currentColor"/><path d="M54 10v10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="54" cy="21.5" r="2.2" fill="currentColor"/><path d="M6 33 32 25l26 8z" fill="currentColor"/><path d="M10 36h6v13h-6zM20 36h6v13h-6zM30 36h4v13h-4zM38 36h6v13h-6zM48 36h6v13h-6zM5 50.5h54v3H5zM2 54.5h60v3H2z" fill="currentColor"/></symbol>
+  <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10m14 11V10M9 21v-6h6v6M2 10l10-6 10 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<div id="stage">
+
+  <!-- ===== S1: hook ===== -->
+  <div class="scene" id="s1">
+    <div class="bg" id="s1-bg"><img src="../assets/img/hero-paris.webp" alt=""></div>
+    <div class="shade"></div>
+    <svg class="abs" width="1920" height="1080" id="s1-arcsvg"><path id="s1-arc" d="M 830 190 Q 960 70 1090 190" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-dasharray="3 16" stroke-linecap="round"/></svg>
+    <img class="abs c" id="s1-ma" src="../assets/img/cutouts/badge-maroc.webp" style="width:120px" alt="">
+    <img class="abs c" id="s1-fr" src="../assets/img/cutouts/badge-france.webp" style="width:120px" alt="">
+    <img class="abs c" id="s1-plane" src="../assets/img/cutouts/avion.webp" style="width:130px" alt="">
+    <div class="abs c" id="s1-title">
+      <div class="kick w" id="s1-k">Vous rêvez</div>
+      <h1><span class="w" id="s1-w1">d'étudier</span> <span class="w" id="s1-w2">en</span> <span class="w pink" id="s1-w3">France&nbsp;?</span></h1>
+      <div class="tri" id="s1-tri"></div>
+    </div>
+    <div class="abs c chip glass" id="s1-c1"><svg class="ico"><use href="#i-cap"/></svg>Étudiant(e)</div>
+    <div class="abs c chip glass" id="s1-c2"><svg class="ico"><use href="#i-users"/></svg>Parent</div>
+    <div class="abs c chip ok" id="s1-c3"><svg class="ico"><use href="#i-check"/></svg>Les meilleures conditions</div>
+    <img class="abs c person" id="s1-p1" src="../assets/img/cutouts/etudiant-passeport.webp" style="width:400px" alt="">
+    <img class="abs c person" id="s1-p2" src="../assets/img/cutouts/diplomee.webp" style="width:356px" alt="">
+  </div>
+
+  <!-- ===== S2: the hurdles ===== -->
+  <div class="scene" id="s2" style="background:var(--cream)">
+    <div class="dots"></div>
+    <div class="abs c kick" id="s2-k">Le parcours</div>
+    <h2 class="abs c" id="s2-h">Étudier en France, c'est…</h2>
+    <div class="abs c card" id="s2-0"><div class="ic"><svg class="ico"><use href="#i-uni"/></svg></div><b>Campus<br>France</b></div>
+    <div class="abs c card" id="s2-1"><div class="ic"><svg class="ico"><use href="#i-file"/></svg></div><b>Candida-<br>tures</b></div>
+    <div class="abs c card" id="s2-2"><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><b>Entretien</b></div>
+    <div class="abs c card" id="s2-3"><div class="ic"><svg class="ico"><use href="#i-pass"/></svg></div><b>Visa</b></div>
+    <div class="abs c card" id="s2-4"><div class="ic"><svg class="ico"><use href="#i-home"/></svg></div><b>Logement</b></div>
+    <div class="abs c xbadge" id="s2-x"><svg class="ico"><use href="#i-x"/></svg></div>
+    <div class="abs c" id="s2-err"><span class="w" id="s2-e1">Une seule erreur</span> <span class="w red" id="s2-e2">= une année perdue.</span></div>
+  </div>
+
+  <!-- ===== S3: who we are ===== -->
+  <div class="scene" id="s3">
+    <div class="bg" id="s3-bg"><img src="../assets/img/paris-toits.webp" alt=""></div>
+    <div class="shade" style="background:linear-gradient(180deg,rgba(16,18,58,.9),rgba(16,18,58,.95))"></div>
+    <div class="abs c logo" id="s3-logo"><svg id="s3-mark"><use href="#logo-mark"/></svg><div id="s3-txt"><b>GO INTERNATIONAL</b><small>Education · depuis 1996</small></div></div>
+    <div class="abs c" id="s3-tag"><img src="../assets/img/cutouts/badge-maroc.webp" alt="">Étudiants marocains<svg class="ico" style="width:54px;height:54px;color:var(--pink)"><use href="#i-arrow"/></svg><span class="w" id="s3-fr">France<img src="../assets/img/cutouts/badge-france.webp" alt=""></span><span id="s3-more">+&nbsp;<svg class="ico"><use href="#i-globe"/></svg>autres pays</span></div>
+    <div class="abs c stat" id="s3-a"><span>Depuis</span><b id="s3-year">1996</b><span>30 ans d'expérience</span></div>
+    <div class="abs c stat" id="s3-b"><b><span id="s3-n" style="font:inherit;color:inherit">0</span><sup>+</sup></b><span>écoles partenaires<br>en France</span></div>
+    <div class="abs c stat" id="s3-c"><b id="s3-r">4,9<sup>/5</sup></b><div class="stars" id="s3-stars"></div><span>sur Google</span></div>
+  </div>
+
+  <!-- ===== S4: method ===== -->
+  <div class="scene" id="s4" style="background:#fff">
+    <div class="dots" style="opacity:.6"></div>
+    <div class="abs c kick" id="s4-k">Notre méthode</div>
+    <h2 class="abs c" id="s4-h">On s'occupe de tout</h2>
+    <svg class="abs" width="1920" height="1080" id="s4-lines">
+      <line x1="300" y1="0" x2="1620" y2="0" stroke="#e4e2ea" stroke-width="10" stroke-linecap="round" id="s4-base"/>
+      <line x1="300" y1="0" x2="300" y2="0" stroke="#e63946" stroke-width="10" stroke-linecap="round" id="s4-prog"/>
+    </svg>
+    <img class="abs c" id="s4-d0" src="../assets/img/cutouts/toque-livres.webp" style="width:190px" alt="">
+    <img class="abs c" id="s4-d1" src="../assets/img/cutouts/passeport-billet.webp" style="width:170px" alt="">
+    <img class="abs c" id="s4-d2" src="../assets/img/cutouts/conseiller.webp" style="width:170px" alt="">
+    <img class="abs c" id="s4-d3" src="../assets/img/cutouts/valise.webp" style="width:120px" alt="">
+    <img class="abs c" id="s4-d4" src="../assets/img/cutouts/tour-eiffel.webp" style="width:160px" alt="">
+    <div class="abs c" id="s4-dot" style="width:40px;height:40px;border-radius:50%;background:var(--red);box-shadow:0 0 0 10px rgba(230,57,70,.25)"></div>
+    <div class="abs c node" id="s4-n0"><svg class="ico"><use href="#i-cap"/></svg><span class="n">1</span></div>
+    <div class="abs c node" id="s4-n1"><svg class="ico"><use href="#i-file"/></svg><span class="n">2</span></div>
+    <div class="abs c node" id="s4-n2"><svg class="ico"><use href="#i-chat"/></svg><span class="n">3</span></div>
+    <div class="abs c node" id="s4-n3"><svg class="ico"><use href="#i-bag"/></svg><span class="n">4</span></div>
+    <div class="abs c nlabel" id="s4-l0">Formations</div>
+    <div class="abs c nlabel" id="s4-l1">Dossier</div>
+    <div class="abs c nlabel" id="s4-l2">Entretien</div>
+    <div class="abs c nlabel" id="s4-l3">Votre départ</div>
+    <div class="abs c mini" id="s4-m0"><svg class="ico"><use href="#i-check"/></svg>Visa</div>
+    <div class="abs c mini" id="s4-m1"><svg class="ico"><use href="#i-check"/></svg>Logement</div>
+    <div class="abs c mini" id="s4-m2"><svg class="ico"><use href="#i-check"/></svg>Installation</div>
+    <div class="abs c tag" id="s4-t0">Début</div>
+    <div class="abs c tag" id="s4-t1">Fin</div>
+    <div class="abs c solo" id="s4-solo"><div class="av"><img src="../assets/img/cutouts/conseillere.webp" alt=""></div><div><b>Un seul interlocuteur</b><span>du début à la fin</span></div></div>
+  </div>
+
+  <!-- ===== S5: offer + form ===== -->
+  <div class="scene" id="s5">
+    <div class="abs c kick" id="s5-k" style="color:var(--pink)">Commencez ici</div>
+    <div class="abs" id="s5-h"><span class="w" id="s5-h1">Consultation</span><br><span class="w pink" id="s5-h2">gratuite</span></div>
+    <div class="abs pill" id="s5-p1"><svg class="ico"><use href="#i-check"/></svg>Sans engagement</div>
+    <div class="abs pill" id="s5-p2"><svg class="ico" style="color:var(--pink)"><use href="#i-pin"/></svg>À Rabat ou à distance</div>
+    <div class="abs c phone" id="s5-phone"><div class="screen">
+      <div class="notch"></div>
+      <h4>Consultation gratuite</h4>
+      <div class="sub">Un conseiller vous rappelle rapidement.</div>
+      <div class="fs-top"><b id="s5-step">Étape 1 / 3</b><span>≈ 30 secondes</span></div>
+      <div class="bar"><i id="s5-bar"></i></div>
+      <div class="pane" id="s5-pane1">
+        <div class="q">Où peut-on vous joindre ?</div>
+        <div class="fld"><label>Téléphone</label><div id="s5-f0"></div></div>
+        <div class="fld"><label>Prénom</label><div id="s5-f1"></div></div>
+        <div class="fld"><label>Email</label><div id="s5-f2"></div></div>
+        <div class="pbtn" id="s5-btn">Continuer →</div>
+      </div>
+      <div class="pane" id="s5-pane2">
+        <div class="q">Quel est votre niveau actuel ?</div>
+        <div class="opt">Terminale / Bac en cours</div><div class="opt" id="s5-o1">Bac obtenu</div><div class="opt">Bac+2</div><div class="opt">Bac+3 / Licence</div>
+      </div>
+      <div class="pane" id="s5-pane3">
+        <div class="q">Quel type d'études visez-vous ?</div>
+        <div class="opt">Université</div><div class="opt" id="s5-o2">École de commerce</div><div class="opt">École d'ingénieurs</div><div class="pbtn">Recevoir mon plan →</div>
+      </div>
+      <div class="done" id="s5-done"><div class="tk"><svg class="ico"><use href="#i-check"/></svg></div><b>Merci, c'est noté&nbsp;!</b><span>Un conseiller vous rappelle rapidement.</span></div>
+    </div></div>
+    <div class="abs c tap" id="s5-tap"></div>
+    <div class="abs c timer" id="s5-timer"><svg width="190" height="190"><circle cx="95" cy="95" r="84" fill="none" stroke="#ececf3" stroke-width="12"/><circle id="s5-ring" cx="95" cy="95" r="84" fill="none" stroke="#e63946" stroke-width="12" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8"/></svg><div><b>30 s</b><small>chrono</small></div></div>
+    <div class="abs c notif" id="s5-notif"><div class="av"><img src="../assets/img/cutouts/conseillere.webp" alt=""></div><div><b>GO International</b><span>Votre conseiller vous rappelle</span></div><div class="call"><svg class="ico"><use href="#i-phone"/></svg></div></div>
+  </div>
+
+  <!-- ===== S6: outro ===== -->
+  <div class="scene" id="s6">
+    <div class="bg" id="s6-bg"><img src="../assets/img/hero-paris.webp" alt=""></div>
+    <div class="shade"></div>
+    <div class="abs c logo" id="s6-logo"><svg id="s6-mark"><use href="#logo-mark"/></svg><div id="s6-txt"><b>GO INTERNATIONAL</b><small>Education · depuis 1996</small></div></div>
+    <div class="abs c" id="s6-slogan"><span class="w" id="s6-w0">Étudier</span> <span class="w" id="s6-w1">en</span> <span class="w" id="s6-w2">France,</span> <span class="w pink" id="s6-w3">sereinement.</span></div>
+    <div class="abs c tri" id="s6-tri"></div>
+    <div class="abs c cta" id="s6-cta">Réservez votre consultation gratuite<svg class="ico"><use href="#i-arrow"/></svg></div>
+  </div>
+
+  <div id="cap"></div>
+</div>
+
+<audio id="vo" src="vo.mp3" preload="auto"></audio>
+<script src="captions.js"></script>
+<script>
+(() => {
+const $ = (s) => document.getElementById(s);
+const DURATION = 49.2;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const E = {
+  lin: (p) => p,
+  out: (p) => 1 - Math.pow(1 - p, 3),
+  in: (p) => p * p * p,
+  io: (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  back: (p) => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+};
+const P = (t, t0, d, e = "out") => E[e](clamp((t - t0) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// Position helper: center of element at (cx, cy), then animated offsets
+const BASE = new Map();
+function place(id, cx, cy) { BASE.set(id, [cx, cy]); }
+// Keyframe animation. keys: [time, {o,x,y,s,r}, ease]
+function A(id, t, keys) {
+  const el = $(id); const [cx, cy] = BASE.get(id) || [null, null];
+  let acc = { o: 1, x: 0, y: 0, s: 1, r: 0 }; const st = [];
+  for (const k of keys) { acc = { ...acc, ...k[1] }; st.push([k[0], { ...acc }, k[2] || "out"]); }
+  let v = st[0][1];
+  if (t >= st[st.length - 1][0]) v = st[st.length - 1][1];
+  else if (t > st[0][0]) for (let i = 1; i < st.length; i++) if (t < st[i][0]) {
+    const [t0, a] = st[i - 1], [t1, b, e] = st[i]; const p = E[e]((t - t0) / (t1 - t0)); v = {};
+    for (const k in b) v[k] = lerp(a[k], b[k], p); break;
+  }
+  const pre = cx === null ? "" : `translate(${cx}px,${cy}px) translate(-50%,-50%) `;
+  el.style.transform = `${pre}translate(${v.x}px,${v.y}px) scale(${v.s}) rotate(${v.r}deg)`;
+  el.style.opacity = v.o; el.style.visibility = v.o <= 0.002 ? "hidden" : "visible";
+  return v;
+}
+const IN = (t0, from = { o: 0, y: 50 }, d = .55, e = "out") => [[t0, from], [t0 + d, { o: 1, x: 0, y: 0, s: 1, r: 0 }, e]];
+const POP = (t0, d = .55) => IN(t0, { o: 0, s: .6, y: 20 }, d, "back");
+const OUT = (t1, to = { o: 0 }, d = .35, e = "in") => [[t1, {}], [t1 + d, to, e]];
+const sceneOn = (id, t, a, b) => { $(id).style.display = t >= a && t < b ? "block" : "none"; };
+
+// ---------- layout (centers, 1920x1080) ----------
+// S1
+place("s1-ma", 790, 205); place("s1-fr", 1130, 205); place("s1-title", 960, 520);
+place("s1-c1", 760, 560); place("s1-c2", 1160, 560); place("s1-c3", 960, 700);
+place("s1-p1", 230, 860); place("s1-p2", 1690, 860);
+// S2
+place("s2-k", 960, 150); place("s2-h", 960, 235);
+[0, 1, 2, 3, 4].forEach((i) => place("s2-" + i, 328 + i * 316, 545));
+place("s2-x", 1276 + 130, 545 - 130); place("s2-err", 960, 815);
+// S3
+place("s3-logo", 960, 430); place("s3-tag", 960, 640);
+place("s3-a", 410, 650); place("s3-b", 960, 650); place("s3-c", 1510, 650);
+// S4
+place("s4-k", 960, 110); place("s4-h", 960, 190);
+const NX = [300, 740, 1180, 1620], NY = 560;
+NX.forEach((x, i) => { place("s4-n" + i, x, NY); place("s4-l" + i, x, NY + 140); });
+place("s4-d0", NX[0], 365); place("s4-d1", NX[1], 365); place("s4-d2", NX[2], 355); place("s4-d3", NX[3] - 70, 355); place("s4-d4", NX[3] + 70, 355);
+place("s4-m0", NX[3] - 115, NY + 225); place("s4-m1", NX[3] + 75, NY + 225); place("s4-m2", NX[3], NY + 300);
+place("s4-solo", 960, 800);
+// S5
+place("s5-phone", 1420, 520); place("s5-timer", 1735, 800); place("s5-notif", 1420, 175); place("s5-tap", 1420, 0);
+// S6
+place("s6-logo", 960, 360); place("s6-slogan", 960, 600); place("s6-tri", 960, 700); place("s6-cta", 960, 820);
+
+// stars
+$("s3-stars").innerHTML = [0, 1, 2, 3, 4].map((i) => `<div class="star"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.22)"><use href="#star"/></svg><svg class="fill" id="st${i}" viewBox="0 0 24 24" fill="#fbbf24"><use href="#star"/></svg></div>`).join("");
+
+const type = (id, text, t, t0, t1, caret) => {
+  const n = Math.round(text.length * clamp((t - t0) / (t1 - t0)));
+  const el = $(id); el.innerHTML = text.slice(0, n) + (caret && t >= t0 - .3 && t < t1 + .15 ? '<span class="caret"></span>' : "");
+  el.classList.toggle("f", t >= t0 - .3 && t < t1 + .15);
+};
+
+// ---------- render one frame ----------
+// Timings follow vo.mp3 (ElevenLabs, 2026-12-05 version with "en France, mais aussi dans d'autres pays").
+window.render = (t) => {
+  // ===== S1: 0 – 6.05 =====
+  sceneOn("s1", t, 0, 6.1);
+  if (t < 6.1) {
+    $("s1-bg").style.transform = `scale(${1.04 + t * 0.012})`;
+    A("s1-ma", t, [...POP(0.05), ...OUT(1.55, { o: 0, y: -40 }, .3)]); A("s1-fr", t, [...POP(1.0), ...OUT(1.6, { o: 0, y: -40 }, .3)]);
+    $("s1-arc").style.opacity = P(t, 0.15, .4) * (1 - P(t, 1.5, .3));
+    const pp = P(t, 0.15, 1.0, "io");
+    const bx = (1 - pp) ** 2 * 830 + 2 * (1 - pp) * pp * 960 + pp * pp * 1090, by = (1 - pp) ** 2 * 190 + 2 * (1 - pp) * pp * 70 + pp * pp * 190;
+    const ang = Math.atan2(2 * (1 - pp) * (70 - 190) + 2 * pp * (190 - 70), 2 * (1 - pp) * 130 + 2 * pp * 130) * 180 / Math.PI;
+    place("s1-plane", bx, by); A("s1-plane", t, [[0.1, { o: 0, r: ang }], [0.3, { o: 1, r: ang }], [1.15, { o: 1, r: ang }], [1.35, { o: 0, s: .6, r: ang }]]);
+    A("s1-k", t, IN(0.0, { o: 0, y: 30 }, .45));
+    A("s1-w1", t, IN(0.42, { o: 0, y: 70 }, .5)); A("s1-w2", t, IN(0.82, { o: 0, y: 70 }, .45)); A("s1-w3", t, IN(0.96, { o: 0, y: 70, s: .9 }, .55, "back"));
+    $("s1-tri").style.transform = `scaleX(${P(t, 1.2, .6)})`;
+    A("s1-title", t, [[0, {}], [1.5, { o: 1, y: 0, s: 1 }], [2.0, { y: -195, s: .6 }, "io"], ...OUT(5.5, { o: 0, y: -260, s: .6 }, .4)]);
+    A("s1-c1", t, [...IN(1.66, { o: 0, y: 40, s: .8 }, .5, "back"), ...OUT(5.5, { o: 0, y: -40 }, .35)]);
+    A("s1-c2", t, [...IN(2.2, { o: 0, y: 40, s: .8 }, .5, "back"), ...OUT(5.55, { o: 0, y: -40 }, .35)]);
+    A("s1-c3", t, [...IN(4.44, { o: 0, y: 40, s: .8 }, .55, "back"), ...OUT(5.6, { o: 0, y: -40 }, .3)]);
+    A("s1-p1", t, [...IN(2.9, { o: 0, y: 260 }, .7), ...OUT(5.45, { o: 0, y: 260 }, .45)]);
+    A("s1-p2", t, [...IN(3.5, { o: 0, y: 260 }, .7), ...OUT(5.5, { o: 0, y: 260 }, .45)]);
+  }
+
+  // ===== S2: 5.5 – 12.3 (circle wipe in) =====
+  sceneOn("s2", t, 5.5, 12.35);
+  if (t >= 5.5 && t < 12.35) {
+    $("s2").style.clipPath = `circle(${P(t, 5.5, .55, "io") * 1150}px at 960px 540px)`;
+    A("s2-k", t, IN(5.75, { o: 0, y: 30 }, .45)); A("s2-h", t, IN(5.85, { o: 0, y: 40 }, .5));
+    const ts = [5.7, 6.66, 7.72, 8.52, 9.1];
+    ts.forEach((t0, i) => {
+      const bad = i === 3;
+      A("s2-" + i, t, [...IN(t0, { o: 0, y: 120, s: .85 }, .55, "back"), [10.1, {}], [10.4, { o: bad ? 1 : .4, s: bad ? 1.08 : .96 }, "out"]]);
+      if (bad && t > 10.02 && t < 10.8) { const k = (t - 10.02); $("s2-3").style.transform += ` translateX(${Math.sin(k * 55) * 16 * (1 - k / .78)}px)`; }
+      $("s2-" + i).classList.toggle("bad", bad && t >= 10.02);
+    });
+    A("s2-x", t, POP(10.26, .45));
+    A("s2-e1", t, IN(9.86, { o: 0, y: 40 }, .45)); A("s2-e2", t, IN(11.0, { o: 0, y: 40, s: .9 }, .5, "back"));
+  }
+
+  // ===== S3: 11.95 – 23.75 (slide up) =====
+  sceneOn("s3", t, 11.95, 23.75);
+  if (t >= 11.95 && t < 23.75) {
+    $("s3").style.clipPath = `inset(${(1 - P(t, 11.95, .45, "io")) * 100}% 0 0 0)`;
+    $("s3-bg").style.transform = `scale(${1.05 + (t - 12) * 0.008})`;
+    A("s3-mark", t, [[12.1, { o: 0, s: .4, r: -12 }], [12.65, { o: 1, s: 1, r: 0 }, "back"]]);
+    A("s3-txt", t, IN(12.46, { o: 0, x: -40 }, .5));
+    A("s3-logo", t, [[14.85, {}], [15.45, { y: -250, s: .62 }, "io"]]);
+    // "Étudiants marocains → France" moves up and stays as a subtitle
+    A("s3-tag", t, [...IN(13.54, { o: 0, y: 40 }, .5), [14.85, {}], [15.45, { y: -275, s: .82 }, "io"]]);
+    A("s3-a", t, IN(15.3, { o: 0, y: 80, s: .9 }, .55, "back"));
+    // "En France, mais aussi dans d'autres pays."
+    A("s3-fr", t, [[16.98, {}], [17.22, { s: 1.12 }, "out"], [17.6, { s: 1 }, "io"]]);
+    const more = $("s3-more"), mp = P(t, 17.74, .55, "io");
+    more.style.paddingLeft = more.style.paddingRight = mp > 0 ? "" : "0";
+    more.style.borderWidth = mp > 0 ? "" : "0";
+    more.style.maxWidth = "none"; const fullW = more.offsetWidth;
+    more.style.maxWidth = mp * fullW + "px";
+    more.style.marginLeft = -22 * (1 - mp) + "px";
+    more.style.opacity = P(t, 17.9, .35);
+    A("s3-b", t, IN(19.14, { o: 0, y: 80, s: .9 }, .55, "back"));
+    $("s3-n").textContent = Math.round(35 * P(t, 19.24, .75));
+    A("s3-c", t, IN(21.3, { o: 0, y: 80, s: .9 }, .55, "back"));
+    [0, 1, 2, 3, 4].forEach((i) => { const f = P(t, 21.8 + i * .2, .25, "lin") * (i === 4 ? .9 : 1); $("st" + i).style.clipPath = `inset(0 ${100 - f * 100}% 0 0)`; });
+  }
+
+  // ===== S4: 23.3 – 35.2 (wipe from left) =====
+  sceneOn("s4", t, 23.3, 35.2);
+  if (t >= 23.3 && t < 35.2) {
+    $("s4").style.clipPath = `inset(0 ${(1 - P(t, 23.3, .45, "io")) * 100}% 0 0)`;
+    const up = P(t, 31.8, .6, "io"); // timeline moves up for the "un seul interlocuteur" moment
+    const dy = -150 * up;
+    A("s4-k", t, IN(23.7, { o: 0, y: 30 }, .45));
+    A("s4-h", t, IN(23.75, { o: 0, y: 40 }, .5));
+    const nt = [23.7, 26.02, 27.48, 28.58];
+    // progress line
+    let px = NX[0];
+    for (let i = 1; i < 4; i++) { const p = P(t, nt[i] - .45, .45, "io"); if (p > 0) px = lerp(NX[i - 1], NX[i], p); }
+    $("s4-lines").style.transform = `translateY(${NY + dy}px)`;
+    $("s4-base").style.opacity = P(t, 23.6, .4);
+    $("s4-prog").setAttribute("x2", px);
+    nt.forEach((t0, i) => {
+      A("s4-n" + i, t, [...IN(t0, { o: 0, s: .5 }, .55, "back"), [31.8, {}], [32.4, { y: -150 }, "io"]]);
+      $("s4-n" + i).classList.toggle("on", t >= t0 + .1);
+      A("s4-l" + i, t, [...IN(t0 + .12, { o: 0, y: 30 }, .45), ...OUT(31.75, { o: 0, y: -20 }, .3)]);
+    });
+    A("s4-d0", t, [...IN(23.9, { o: 0, y: 60, s: .7 }, .55, "back"), ...OUT(31.75, { o: 0, y: -40 }, .3)]);
+    A("s4-d1", t, [...IN(26.26, { o: 0, y: 60, s: .7 }, .55, "back"), ...OUT(31.75, { o: 0, y: -40 }, .3)]);
+    A("s4-d2", t, [...IN(27.66, { o: 0, y: 60, s: .7 }, .55, "back"), ...OUT(31.75, { o: 0, y: -40 }, .3)]);
+    A("s4-d3", t, [...IN(30.42, { o: 0, y: 60, s: .7 }, .55, "back"), ...OUT(31.75, { o: 0, y: -40 }, .3)]);
+    A("s4-d4", t, [...IN(31.2, { o: 0, y: 60, s: .7 }, .5, "back"), ...OUT(31.8, { o: 0, y: -40 }, .3)]);
+    A("s4-m0", t, [...IN(29.72, { o: 0, y: 30, s: .8 }, .45, "back"), ...OUT(31.75, { o: 0 }, .3)]);
+    A("s4-m1", t, [...IN(30.42, { o: 0, y: 30, s: .8 }, .45, "back"), ...OUT(31.75, { o: 0 }, .3)]);
+    A("s4-m2", t, [...IN(31.24, { o: 0, y: 30, s: .8 }, .45, "back"), ...OUT(31.8, { o: 0 }, .3)]);
+    // "Un seul interlocuteur du début à la fin"
+    place("s4-t0", NX[0], NY - 150 - 130); place("s4-t1", NX[3], NY - 150 - 130);
+    A("s4-t0", t, POP(33.6, .45)); A("s4-t1", t, POP(34.38, .45));
+    const dp = P(t, 33.3, 1.2, "io");
+    place("s4-dot", lerp(NX[0], NX[3], dp), NY - 150); A("s4-dot", t, [[33.2, { o: 0, s: .4 }], [33.4, { o: 1, s: 1 }]]);
+    A("s4-solo", t, IN(32.1, { o: 0, y: 80, s: .9 }, .6, "back"));
+  }
+
+  // ===== S5: 34.8 – 44.6 (circle wipe) =====
+  sceneOn("s5", t, 34.8, 44.6);
+  if (t >= 34.8 && t < 44.6) {
+    $("s5").style.clipPath = `circle(${P(t, 34.8, .5, "io") * 1150}px at 960px 540px)`;
+    $("s5-k").style.left = "150px"; $("s5-k").style.top = "235px";
+    A("s5-k", t, IN(34.95, { o: 0, y: 30 }, .45));
+    $("s5-h").style.left = "150px"; $("s5-h").style.top = "300px";
+    A("s5-h1", t, IN(35.56, { o: 0, y: 70 }, .5)); A("s5-h2", t, IN(35.92, { o: 0, y: 70, s: .9 }, .55, "back"));
+    $("s5-p1").style.left = "150px"; $("s5-p1").style.top = "640px"; $("s5-p2").style.left = "150px"; $("s5-p2").style.top = "750px";
+    A("s5-p1", t, IN(36.84, { o: 0, x: -60 }, .5)); A("s5-p2", t, IN(37.76, { o: 0, x: -60 }, .5));
+    A("s5-phone", t, IN(39.3, { o: 0, y: 500 }, .7));
+    // form typing
+    type("s5-f0", "06 12 34 56 78", t, 39.85, 40.4, true);
+    type("s5-f1", "Yasmine", t, 40.45, 40.7, true);
+    type("s5-f2", "yasmine@mail.ma", t, 40.75, 41.1, true);
+    const press = t > 41.15 && t < 41.35;
+    $("s5-btn").style.transform = press ? "scale(.95)" : "";
+    place("s5-tap", 1420, 740); // over the "Continuer" button
+    A("s5-tap", t, [[41.13, { o: 0, s: .3 }], [41.21, { o: 1, s: .6 }], [41.6, { o: 0, s: 1.6 }, "out"]]);
+    const st = t < 41.4 ? 0 : t < 41.95 ? 1 : 2;
+    $("s5-step").textContent = `Étape ${st + 1} / 3`;
+    $("s5-bar").style.width = (33.4 + 33.3 * P(t, 41.35, .3) + 33.3 * P(t, 41.9, .3)) + "%";
+    $("s5-pane1").style.opacity = t < 41.4 ? 1 : 0;
+    $("s5-pane2").style.opacity = st === 1 ? 1 : 0;
+    $("s5-pane3").style.opacity = st === 2 ? 1 : 0;
+    $("s5-o1").classList.toggle("sel", t > 41.7); $("s5-o2").classList.toggle("sel", t > 42.25);
+    $("s5-done").style.opacity = P(t, 42.55, .3); $("s5-done").style.visibility = t > 42.55 ? "visible" : "hidden";
+    A("s5-timer", t, [...POP(41.26, .5), ...OUT(43.95, { o: 0, s: .6 }, .3)]);
+    $("s5-ring").setAttribute("stroke-dashoffset", 527.8 * (1 - P(t, 41.3, 1.2, "lin")));
+    A("s5-notif", t, IN(42.75, { o: 0, y: -80, s: .9 }, .55, "back"));
+  }
+
+  // ===== S6: 44.25 – end =====
+  sceneOn("s6", t, 44.25, 99);
+  if (t >= 44.25) {
+    $("s6").style.opacity = P(t, 44.25, .35, "lin");
+    $("s6-bg").style.transform = `scale(${1.04 + (t - 44.2) * 0.012})`;
+    A("s6-mark", t, [[44.45, { o: 0, s: .4, r: -12 }], [45.0, { o: 1, s: 1, r: 0 }, "back"]]);
+    A("s6-txt", t, IN(44.62, { o: 0, x: -40 }, .5));
+    A("s6-w0", t, IN(45.84, { o: 0, y: 60 }, .45)); A("s6-w1", t, IN(46.28, { o: 0, y: 60 }, .4));
+    A("s6-w2", t, IN(46.34, { o: 0, y: 60 }, .45)); A("s6-w3", t, IN(47.16, { o: 0, y: 60, s: .9 }, .55, "back"));
+    A("s6-tri", t, [[47.35, { o: 0, s: .2 }], [47.85, { o: 1, s: 1 }, "out"]]);
+    A("s6-cta", t, POP(47.6, .6));
+  }
+
+  // static, positioned blocks (their children animate)
+  if (t >= 5.5 && t < 12.35) A("s2-err", t, [[0, {}]]);
+  if (t >= 44.25) { A("s6-logo", t, [[0, {}]]); A("s6-slogan", t, [[0, {}]]); }
+
+  // ===== Captions =====
+  const cap = $("cap");
+  const c = window.CAPS.find((k) => t >= k.s - 0.05 && t < k.hide);
+  if (!c || t >= 44.4) { cap.style.visibility = "hidden"; }
+  else {
+    cap.style.visibility = "visible";
+    let cur = -1; c.w.forEach((w, i) => { if (t >= w[1] - 0.03) cur = i; });
+    cap.innerHTML = c.w.map((w, i) => `<span class="${i < cur ? "on" : i === cur ? "now" : ""}">${w[0]}</span>`).join(" ");
+  }
+};
+
+// ---------- readiness + preview ----------
+const imgs = [...document.images];
+Promise.all([document.fonts.ready, ...imgs.map((i) => i.decode().catch(() => {}))]).then(() => {
+  window.render(0); window.READY = true;
+});
+window.DURATION = DURATION;
+if (!/render/.test(location.search)) {
+  document.body.classList.add("preview");
+  const stage = $("stage"), vo = $("vo");
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k})`; };
+  addEventListener("resize", fit); fit();
+  let raf;
+  const loop = () => { window.render(vo.currentTime); if (!vo.paused) raf = requestAnimationFrame(loop); };
+  stage.addEventListener("click", () => { if (vo.paused) { if (vo.ended || vo.currentTime > DURATION - .5) vo.currentTime = 0; vo.play(); loop(); } else vo.pause(); });
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Private: secrets and visitor data
+config.php
+.env
+leads/
+
+# Local working files (kept on the computer, never published)
+backups/
+_archive/
+_perftest-*.html
+
+# System / tooling
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

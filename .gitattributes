@@ -1,0 +1,5 @@
+# Keep Linux line endings for files that run inside the Docker image
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker/* text eol=lf
+*.php text eol=lf
