@@ -27,7 +27,8 @@ jobs:
           curl -fsS -o /dev/null -w "font %{http_code} %{content_type}\n" http://127.0.0.1:8080/assets/fonts/inter-latin.woff2
           curl -fsS -o /dev/null -w "image %{http_code}\n" http://127.0.0.1:8080/assets/img/hero-paris.webp
           echo "--- compression"
-          curl -sS -D - -o /dev/null -H "Accept-Encoding: br, gzip" http://127.0.0.1:8080/ | grep -i "content-encoding"
+          curl -sS -D - -o /dev/null -H "Accept-Encoding: br, gzip" http://127.0.0.1:8080/ | grep -i "content-encoding: br"
+          curl -sS -D - -o /dev/null -H "Accept-Encoding: gzip" http://127.0.0.1:8080/ | grep -i "content-encoding: gzip"
           echo "--- cache + security headers"
           curl -sSI http://127.0.0.1:8080/ | grep -i "cache-control: no-cache"
           curl -sSI http://127.0.0.1:8080/assets/fonts/inter-latin.woff2 | grep -i "immutable"

@@ -2,10 +2,12 @@
 # Static page + one PHP endpoint (lead.php). Built for Coolify (or any Docker host).
 FROM php:8.3-apache
 
-# Apache: compression, cache headers, real visitor IP behind Coolify's proxy; no directory listings
+# Apache: compression, cache headers, real visitor IP behind Coolify's proxy; no directory listings.
+# Debian's global deflate.conf is removed so the site's rule (Brotli first, then gzip) decides.
 RUN a2enmod headers expires deflate remoteip \
  && (a2enmod brotli || true) \
  && a2dismod -f autoindex status \
+ && rm -f /etc/apache2/mods-enabled/deflate.conf \
  && mkdir -p /data/leads \
  && chown -R www-data:www-data /data
 
