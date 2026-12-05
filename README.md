@@ -16,7 +16,8 @@ No build step: one `index.html` (inline CSS and JS), optimised assets, and one P
 | `video-src/` | Source of the VSL animation (not deployed) |
 
 ## Deploy on Coolify (VPS)
-1. **New Resource → Public Repository** → paste this repo's URL, branch `main`.
+1. The repo is **private**: in Coolify use **New Resource → Private Repository (with GitHub App)** (connect your GitHub account once in *Sources* and give it access to this repo),
+   or **Private Repository (with Deploy Key)** (add Coolify's public key in GitHub → repo → *Settings → Deploy keys*). Branch `main`.
 2. Build pack: **Docker Compose** (recommended: it creates the persistent volume for leads automatically).
    Using the **Dockerfile** build pack instead also works: then add a *Persistent Storage* volume mounted on **`/data`**.
 3. **Environment variables**: `GO_WEBHOOK_URL` = the n8n webhook URL. (Without it, leads are only saved to the CSV.)
