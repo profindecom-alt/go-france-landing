@@ -743,17 +743,17 @@ p,li,figcaption{text-wrap:pretty}
 .dest-t{text-align:center;font:800 clamp(1.25rem,3.4vw,1.6rem)/1.2 var(--display);color:#fff;letter-spacing:-.02em;margin:0 0 18px}
 .dest-t em{font-family:var(--serif);font-style:italic;font-weight:400;color:#ffb3b9;font-size:1.14em}
 .dest-g{display:grid;gap:12px}
-.dest-c{position:relative;display:flex;align-items:center;gap:14px;padding:14px 46px 14px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:#fff;text-decoration:none;transition:transform .25s,background .25s}
+.dest-c{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:#fff;text-decoration:none;transition:transform .25s,background .25s}
 .dest-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
-.dest-c img{width:54px;height:54px;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
-.dest-c h4{color:#fff;font-size:1.05rem}
+.dest-c img{width:46px;height:46px;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.dest-c h4{color:#fff;font-size:1.05rem;padding-right:34px}
 .dest-c p{margin:3px 0 0;color:#dfe1f5;font-size:.84rem;line-height:1.4}
-.dest-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.dest-go{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
 .dest-go .i{width:14px;height:14px;stroke-width:2.6}
 .dest-more{border-style:dashed}
-.dest-more .dm-n{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 1.05rem/1 var(--display);color:#ffb3b9}
+.dest-more .dm-n{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 1.05rem/1 var(--display);color:#ffb3b9}
 @media (min-width:640px){.dest-g{grid-template-columns:1fr 1fr}}
-@media (min-width:1080px){.dest-g{grid-template-columns:repeat(4,1fr)}.dest-c{flex-direction:column;align-items:flex-start;padding:18px 18px 20px}.dest-go{top:22px;transform:none}}
+@media (min-width:1080px){.dest-g{grid-template-columns:repeat(4,1fr)}.dest-c{flex-direction:column;align-items:flex-start;padding:18px 18px 20px}.dest-c img,.dest-more .dm-n{width:54px;height:54px}.dest-go{top:18px;right:16px}}
 @media (prefers-reduced-motion:reduce){.dest-c{transition:none}.dest-c:hover{transform:none}}
 </style>
 </head>
@@ -970,10 +970,10 @@ p,li,figcaption{text-wrap:pretty}
     <div class="dest rv">
       <h3 class="dest-t">Pas seulement la France&nbsp;: <em>nos autres destinations</em></h3>
       <div class="dest-g">
-        <a class="dest-c js-cta" href="#consultation" data-cta="dest-canada" data-dest="Canada"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Canada</h4><p>Universités en français au Québec, en anglais ailleurs. Travail possible après le diplôme.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="dest-c js-cta" href="#consultation" data-cta="dest-belgique" data-dest="Belgique"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Belgique</h4><p>Universités et hautes écoles en français, à Bruxelles et en Wallonie.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="dest-c js-cta" href="#consultation" data-cta="dest-roumanie" data-dest="Roumanie"><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Roumanie</h4><p>Médecine, dentaire et pharmacie, en français ou en anglais.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="dest-c dest-more js-cta" href="#consultation" data-cta="dest-autre" data-dest="Autre destination"><span class="dm-n" aria-hidden="true">+17</span><div><h4>Autres pays</h4><p>21 destinations au total. Votre conseiller compare avec vous.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-canada" data-dest="Canada"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Canada</h4><p>Québec en français, travail possible après le diplôme.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-belgique" data-dest="Belgique"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Belgique</h4><p>Universités en français, à Bruxelles et en Wallonie.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-roumanie" data-dest="Roumanie"><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Roumanie</h4><p>Études de santé en français ou en anglais.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c dest-more js-cta" href="#consultation" data-cta="dest-autre" data-dest="Autre destination"><span class="dm-n" aria-hidden="true">+17</span><div><h4>Autres pays</h4><p>21 destinations&nbsp;: on les compare avec vous.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </div>
