@@ -50,7 +50,7 @@ For local or classic PHP hosting, the webhook URL can go in a `config.php` next 
 ## The form (3 steps)
 1. Phone, full name, email. **The lead is saved as soon as this step is done** (`etape` = `1-coordonnees`), so a visitor who stops later is still a lead you can call.
 2. Current level (one tap moves on).
-3. Field of study, city, budget (optional). Submitting updates **the same row** (`etape` = `complet`).
+3. Destination (France preselected; a country card on the page preselects that country), field of study, city, budget (optional). Submitting updates **the same row** (`etape` = `complet`).
 
 A row is identified by `lead_id`. `date` = first contact, `maj` = last update.
 Each lead also contains the UTM parameters, gclid, fbclid, referrer, page and IP.

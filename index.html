@@ -70,6 +70,8 @@ fbq('track', 'PageView');
      "acceptedAnswer": {"@type": "Answer", "text": "Pour le visa étudiant, il faut justifier d'au moins 877,50 € de ressources par mois, soit environ 10 500 € pour une année. Ce justificatif peut prendre plusieurs formes : compte bloqué, virement régulier, attestation de prise en charge ou bourse."}},
     {"@type": "Question", "name": "Jusqu'à quand s'inscrire pour la rentrée 2027 ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Pour les universités publiques, les candidatures via Études en France se terminent le 15 décembre. Dans les écoles privées, les inscriptions restent ouvertes toute l'année, avec deux rentrées : septembre et janvier."}},
+    {"@type": "Question", "name": "Proposez-vous d'autres pays que la France ?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Oui. Depuis 1996, GO International accompagne les étudiants marocains vers 21 destinations, dont le Canada, la Belgique et la Roumanie. Votre conseiller compare avec vous les pays selon votre profil, votre budget et la langue d'études."}},
     {"@type": "Question", "name": "La consultation est-elle vraiment gratuite ?",
      "acceptedAnswer": {"@type": "Answer", "text": "Oui. La consultation d'orientation est gratuite, en présentiel dans notre bureau de Rabat centre-ville ou à distance."}}
   ]
@@ -730,6 +732,27 @@ p,li,figcaption{text-wrap:pretty}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:var(--tear);z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 30' preserveAspectRatio='none'%3E%3Cfilter id='s' x='-5%' y='-50%' width='110%' height='200%'%3E%3CfeDropShadow dx='0' dy='-2' stdDeviation='2' flood-color='%23000' flood-opacity='.35'/%3E%3C/filter%3E%3Cpath d='M0,30 L0,12 L31,12 L59,10 L91,20 L110,10 L139,21 L156,12 L179,22 L195,9 L229,25 L262,14 L290,21 L323,26 L353,24 L368,25 L388,19 L421,26 L449,16 L477,8 L497,10 L518,17 L547,26 L563,12 L597,18 L624,9 L640,18 L664,19 L694,17 L708,24 L740,23 L766,23 L789,14 L805,26 L819,20 L839,25 L868,14 L894,13 L910,8 L944,20 L966,16 L982,17 L1006,26 L1033,23 L1051,19 L1068,26 L1083,12 L1112,21 L1143,20 L1171,10 L1191,22 L1218,14 L1235,14 L1262,20 L1276,18 L1308,17 L1322,20 L1341,14 L1374,8 L1391,25 L1409,20 L1437,18 L1440,16 L1440,30 Z' fill='%23f6f3ec' filter='url(%23s)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .hero{padding-bottom:var(--tear)}
 @media (min-width:640px){:root{--tear:30px}}
+
+/* Other destinations: flags in the route badge + cards in the GO section */
+.eyebrow .route .r-more{display:inline-flex;margin-left:3px}
+.eyebrow .route .r-more img{height:16px;width:16px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 1.5px rgba(16,18,58,.85)}
+.eyebrow .route .r-more img:first-child{margin-left:0}
+.dest{margin-top:44px}
+.dest-t{text-align:center;font:800 clamp(1.25rem,3.4vw,1.6rem)/1.2 var(--display);color:#fff;letter-spacing:-.02em;margin:0 0 18px}
+.dest-t em{font-family:var(--serif);font-style:italic;font-weight:400;color:#ffb3b9;font-size:1.14em}
+.dest-g{display:grid;gap:12px}
+.dest-c{position:relative;display:flex;align-items:center;gap:14px;padding:14px 46px 14px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);color:#fff;text-decoration:none;transition:transform .25s,background .25s}
+.dest-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.dest-c img{width:54px;height:54px;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.dest-c h4{color:#fff;font-size:1.05rem}
+.dest-c p{margin:3px 0 0;color:#dfe1f5;font-size:.84rem;line-height:1.4}
+.dest-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.dest-go .i{width:14px;height:14px;stroke-width:2.6}
+.dest-more{border-style:dashed}
+.dest-more .dm-n{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 1.05rem/1 var(--display);color:#ffb3b9}
+@media (min-width:640px){.dest-g{grid-template-columns:1fr 1fr}}
+@media (min-width:1080px){.dest-g{grid-template-columns:repeat(4,1fr)}.dest-c{flex-direction:column;align-items:flex-start;padding:18px 18px 20px}.dest-go{top:22px;transform:none}}
+@media (prefers-reduced-motion:reduce){.dest-c{transition:none}.dest-c:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -796,7 +819,7 @@ p,li,figcaption{text-wrap:pretty}
   <div class="hero-bg"><img src="assets/img/hero-paris.webp" alt="La tour Eiffel et la Seine au coucher du soleil, Paris" width="1600" height="1064" fetchpriority="high"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-maroc.webp" width="157" height="162" alt=""><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt=""></span>Rentrée 2027 · Candidatures en cours</span>
+      <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-maroc.webp" width="157" height="162" alt=""><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt=""><span class="r-more"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt=""><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt=""><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt=""></span></span>Rentrée 2027 · Candidatures en cours</span>
       <h1 id="hero-title">Étudier en France, <span class="hl">sereinement.</span></h1>
       <p class="lead">Vous choisissez vos études, on s'occupe du reste&nbsp;: Campus France, visa, logement, installation.</p>
     </div>
@@ -845,6 +868,16 @@ p,li,figcaption{text-wrap:pretty}
             <fieldset class="fs-step" data-step="3">
               <legend class="fs-q">Dernière étape&nbsp;: votre projet</legend>
               <div class="form-grid">
+                <div class="field full"><label for="h-dest">Destination souhaitée</label>
+                  <select id="h-dest" name="destination">
+                    <option selected>France</option>
+                    <option>Canada</option>
+                    <option>Belgique</option>
+                    <option>Roumanie</option>
+                    <option>Autre destination</option>
+                    <option>Je ne sais pas encore</option>
+                  </select>
+                </div>
                 <div class="field full"><label for="h-type">Type d'études</label>
                   <select id="h-type" name="type_etudes" required>
                     <option value="">Choisir…</option>
@@ -925,12 +958,21 @@ p,li,figcaption{text-wrap:pretty}
     <div class="sec-head center rv">
       <span class="kicker">Pourquoi GO&nbsp;International</span>
       <h2 id="diff-title">Avec GO&nbsp;International, vous choisissez <em>la sérénité.</em></h2>
-      <p>Depuis 1996, GO International Education accompagne les étudiants marocains vers 21 destinations d'études, dont la France.</p>
+      <p>Depuis 1996, GO International Education accompagne les étudiants marocains vers 21 destinations d'études&nbsp;: la France, mais aussi le Canada, la Belgique et la Roumanie.</p>
     </div>
     <div class="gs">
       <div class="rv" style="--d:0"><div class="gs-card" data-tilt><img class="gs-obj" src="assets/img/cutouts/toque-livres.webp" width="235" height="212" alt="" loading="lazy"><p class="gs-num"><span data-count="30">30</span><sup>ans</sup></p><h3>Une expertise éprouvée</h3><p>30 ans d'accompagnement, des centaines d'étudiants partis en bachelor et en master, et plus de 50 départs vers la France chaque année.</p></div></div>
       <div class="rv" style="--d:1"><div class="gs-card" data-tilt><img class="gs-obj" src="assets/img/cutouts/globe.webp" width="243" height="231" alt="" loading="lazy"><p class="gs-num"><span data-count="35">35</span><sup>+</sup></p><h3>Un réseau d'écoles partenaires</h3><p>Plus de 35 écoles et universités partenaires en France&nbsp;: commerce, management, ingénierie, digital, tourisme…</p></div></div>
       <div class="rv" style="--d:2"><div class="gs-card" data-tilt><img class="gs-obj" src="assets/img/cutouts/valise.webp" width="156" height="242" alt="" loading="lazy"><p class="gs-num">A<em>→</em>Z</p><h3>Un accompagnement intégral</h3><p>De l'orientation au visa, nous sommes à vos côtés à chaque étape. Et si vous n'obtenez aucune admission, nous vous remboursons.</p></div></div>
+    </div>
+    <div class="dest rv">
+      <h3 class="dest-t">Pas seulement la France&nbsp;: <em>nos autres destinations</em></h3>
+      <div class="dest-g">
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-canada" data-dest="Canada"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Canada</h4><p>Universités en français au Québec, en anglais ailleurs. Travail possible après le diplôme.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-belgique" data-dest="Belgique"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Belgique</h4><p>Universités et hautes écoles en français, à Bruxelles et en Wallonie.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c js-cta" href="#consultation" data-cta="dest-roumanie" data-dest="Roumanie"><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt="" loading="lazy"><div><h4>Roumanie</h4><p>Médecine, dentaire et pharmacie, en français ou en anglais.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="dest-c dest-more js-cta" href="#consultation" data-cta="dest-autre" data-dest="Autre destination"><span class="dm-n" aria-hidden="true">+17</span><div><h4>Autres pays</h4><p>21 destinations au total. Votre conseiller compare avec vous.</p></div><span class="dest-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1119,6 +1161,8 @@ p,li,figcaption{text-wrap:pretty}
         <div class="ans"><p>Pour le visa étudiant, vous devez justifier d'au moins 877,50 € de ressources par mois, soit environ 10 500 € pour une année. Ce justificatif peut prendre plusieurs formes (compte bloqué, virement régulier, attestation de prise en charge, bourse)&nbsp;: nous vous indiquons celle qui convient à votre situation.</p></div></details>
       <details><summary>Jusqu'à quand s'inscrire pour la rentrée 2027&nbsp;?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
         <div class="ans"><p>Pour les universités publiques, les candidatures via Études en France se terminent le 15 décembre. Dans les écoles privées, les inscriptions restent ouvertes toute l'année, avec deux rentrées&nbsp;: septembre et janvier. <a href="#consultation" class="js-cta">Demandez à être rappelé</a> pour savoir ce qui est encore possible pour vous.</p></div></details>
+      <details><summary>Proposez-vous d'autres pays que la France&nbsp;?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans"><p>Oui. Depuis 1996, GO&nbsp;International accompagne les étudiants marocains vers 21 destinations, dont le Canada, la Belgique et la Roumanie. Votre conseiller compare avec vous les pays selon votre profil, votre budget et la langue d'études. <a class="js-cta" href="#consultation">Demander un conseil gratuit</a></p></div></details>
       <details><summary>La consultation est-elle vraiment gratuite&nbsp;?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary>
         <div class="ans"><p>Oui. La consultation d'orientation est gratuite et sans engagement, en présentiel dans notre bureau de Rabat centre-ville ou à distance.</p></div></details>
     </div>
@@ -1152,7 +1196,7 @@ p,li,figcaption{text-wrap:pretty}
   <div class="wrap">
     <div class="foot-brand"><span class="mark" aria-hidden="true"><svg><use href="#logo-mark"/></svg></span><span>GO&nbsp;International<small>Education · depuis 1996</small></span></div>
     <p class="foot-addr">Bureau à <b>Rabat centre-ville</b><span class="sep"> · </span><span class="ln">Avenue Mohammed V, Immeuble 12</span></p>
-    <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-maroc.webp" width="157" height="162" alt="" loading="lazy"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt="" loading="lazy"></span>Rentrée 2027 · Candidatures en cours</span>
+    <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-maroc.webp" width="157" height="162" alt="" loading="lazy"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt="" loading="lazy"><span class="r-more"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt="" loading="lazy"></span></span>Rentrée 2027 · Candidatures en cours</span>
     <nav class="foot-links" aria-label="Liens"><a href="https://go-international.net/" target="_blank" rel="noopener">Site de GO&nbsp;International</a><a href="#consultation" class="js-cta">Consultation gratuite</a><a class="foot-up" href="#top">Haut de page<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
     <p class="foot-legal">© <span id="year">2026</span> GO International Education<span class="sep"> · </span><span class="ln">En collaboration avec <a href="https://ipamorocco.com/" target="_blank" rel="noopener">IPA&nbsp;Morocco</a></span></p>
   </div>
@@ -1207,6 +1251,7 @@ const CONFIG = {
     if (o.form_source) params.content_name = o.form_source;
     if (o.niveau) params.niveau = o.niveau;
     if (o.type_etudes) params.type_etudes = o.type_etudes;
+    if (o.destination) params.destination = o.destination;
     // eventID = lead id, so a future server-side (Conversions API) event for the same lead is deduplicated
     if (lead_id) window.fbq(fb[0], fb[1], params, { eventID: lead_id + "-" + o.event });
     else window.fbq(fb[0], fb[1], params);
@@ -1214,8 +1259,10 @@ const CONFIG = {
 
   /* ---- All CTAs: scroll to the hero form and focus the first field ---- */
   const heroForm = $("#consultation");
+  const destSel = $("#h-dest");
   $$(".js-cta").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
+    if (a.dataset.dest && destSel && !heroForm.classList.contains("sent")) destSel.value = a.dataset.dest;
     heroForm.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     const first = $(".fs-step.on input:not([type=hidden]):not([name=website])", heroForm);
     if (first && !heroForm.classList.contains("sent")) setTimeout(() => first.focus({ preventScroll: true }), 450);
@@ -1526,7 +1573,7 @@ const CONFIG = {
           $(".fs-tel", c).textContent = $('input[name="telephone"]', form).value.trim();
         });
         $(".form-success", card).focus({ preventScroll: true });
-        push({ event: "generate_lead", form_source: form.dataset.source, niveau: data.niveau || "", type_etudes: data.type_etudes || "", lead_id: idField.value });
+        push({ event: "generate_lead", form_source: form.dataset.source, niveau: data.niveau || "", type_etudes: data.type_etudes || "", destination: data.destination || "", lead_id: idField.value });
       } catch (err) {
         errBox.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion puis réessayez.";
         errBox.classList.add("show");

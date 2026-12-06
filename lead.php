@@ -43,7 +43,7 @@ if (!empty($data['website'])) {
 }
 
 $fields = ['date', 'maj', 'etape', 'prenom', 'nom', 'telephone', 'email', 'niveau', 'type_etudes',
-           'ville', 'budget', 'form', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
+           'ville', 'budget', 'destination', 'form', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
            'utm_content', 'gclid', 'fbclid', 'referrer', 'page', 'ip', 'lead_id'];
 $required = ['prenom', 'telephone']; // "nom" can be empty: the form asks for one full name
 $phoneRe = '/^(?:(?:\+212|00212|0)[5-7]\d{8}|(?:\+|00)[1-9]\d{7,14})$/';
