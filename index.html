@@ -178,6 +178,11 @@ p{margin:0}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:.3em .75em .3em .45em;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:.68rem;font-weight:600}
 .eyebrow .route{display:inline-flex;align-items:center;gap:3px;margin-right:3px}
 .eyebrow .route img{height:16px;width:auto}
+.eyebrow .route.stack{gap:0}
+.eyebrow .route.stack>img,.eyebrow .route.stack>.plus{width:16px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(16,18,58,.9)}
+.eyebrow .route.stack>:first-child{margin-left:0}
+.eyebrow .plus{display:inline-grid;place-items:center;height:16px;flex:none;background:#3a3e78;color:#fff;box-shadow:0 0 0 1.5px rgba(16,18,58,.9),inset 0 0 0 1px rgba(255,255,255,.4)!important}
+.eyebrow .plus .i{width:10px;height:10px;stroke-width:4}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .hero h1{color:#fff;font-size:clamp(2.1rem,9vw,4.4rem);font-weight:800;margin:16px 0 12px}
@@ -816,7 +821,7 @@ p,li,figcaption{text-wrap:pretty}
   <div class="hero-bg"><img src="assets/img/hero-paris.webp" alt="La tour Eiffel et la Seine au coucher du soleil, Paris" width="1600" height="1064" fetchpriority="high"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt=""><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt=""><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt=""><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt=""></span>Rentrée 2027 · Candidatures en cours</span>
+      <span class="eyebrow"><span class="route stack" aria-hidden="true"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt=""><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt=""><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt=""><span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></span>Rentrée 2027 · Candidatures en cours</span>
       <h1 id="hero-title">Étudier en France, <span class="hl">sereinement.</span></h1>
       <p class="lead">Vous choisissez vos études, on s'occupe du reste&nbsp;: Campus France, visa, logement, installation.</p>
     </div>
@@ -1193,7 +1198,7 @@ p,li,figcaption{text-wrap:pretty}
   <div class="wrap">
     <div class="foot-brand"><span class="mark" aria-hidden="true"><svg><use href="#logo-mark"/></svg></span><span>GO&nbsp;International<small>Education · depuis 1996</small></span></div>
     <p class="foot-addr">Bureau à <b>Rabat centre-ville</b><span class="sep"> · </span><span class="ln">Avenue Mohammed V, Immeuble 12</span></p>
-    <span class="eyebrow"><span class="route" aria-hidden="true"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt="" loading="lazy"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><img src="assets/img/cutouts/badge-roumanie.svg" width="100" height="100" alt="" loading="lazy"></span>Rentrée 2027 · Candidatures en cours</span>
+    <span class="eyebrow"><span class="route stack" aria-hidden="true"><img src="assets/img/cutouts/badge-france.webp" width="161" height="165" alt="" loading="lazy"><img src="assets/img/cutouts/badge-canada.svg" width="100" height="100" alt="" loading="lazy"><img src="assets/img/cutouts/badge-belgique.svg" width="100" height="100" alt="" loading="lazy"><span class="plus"><svg class="i"><use href="#i-plus"/></svg></span></span>Rentrée 2027 · Candidatures en cours</span>
     <nav class="foot-links" aria-label="Liens"><a href="https://go-international.net/" target="_blank" rel="noopener">Site de GO&nbsp;International</a><a href="#consultation" class="js-cta">Consultation gratuite</a><a class="foot-up" href="#top">Haut de page<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
     <p class="foot-legal">© <span id="year">2026</span> GO International Education<span class="sep"> · </span><span class="ln">En collaboration avec <a href="https://ipamorocco.com/" target="_blank" rel="noopener">IPA&nbsp;Morocco</a></span></p>
   </div>
