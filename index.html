@@ -590,7 +590,7 @@ footer .eyebrow{margin-top:18px}
 .gw-par{margin:16px auto 0;display:flex;flex-direction:column;align-items:center}
 /* the circle is drawn by ::before; .gw-pop clips the advisor to the circle at the bottom only, so his head and shoulders rise out of the top */
 .gw-ring{--s:min(330px,84vw);position:relative;width:var(--s);height:var(--s);margin-top:calc(var(--s) * .12)}
-.gw-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 78%,rgba(230,57,70,.6) 0,rgba(230,57,70,.18) 38%,rgba(230,57,70,0) 62%),var(--navy-900)}
+.gw-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 78%,rgba(230,57,70,.6) 0,rgba(230,57,70,.18) 38%,rgba(230,57,70,0) 62%),linear-gradient(rgba(16,18,58,.55),rgba(16,18,58,.55)),url(assets/img/conseiller-fond-amphi.webp) center/cover,var(--navy-900)}
 .gw-ring::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ff5a66;box-shadow:0 0 10px rgba(255,77,90,.85),0 0 26px rgba(230,57,70,.55),inset 0 0 10px rgba(255,77,90,.6);animation:gwNeon 2.6s ease-in-out infinite;pointer-events:none}
 .gw-pop{position:absolute;z-index:1;left:0;right:0;bottom:0;top:calc(var(--s) * -.3);overflow:hidden;border-radius:0 0 calc(var(--s) / 2) calc(var(--s) / 2)}
 .gw-pop img{position:absolute;left:50%;bottom:-26px;height:calc(var(--s) * 1.04 + 26px);width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 14px 28px rgba(0,0,0,.4));animation:gwFloat 6s ease-in-out infinite}
